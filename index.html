@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gudla's Wedding Invitation | Likhit &amp; Nandini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 3D WebGL Background Canvas -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Petal Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3D Royal Envelope / Seal Entrance Overlay -->
+  <div id="entrance-overlay" class="entrance-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Entrance">
+    <div class="entrance-3d-stage" id="entrance-stage">
+      <div class="envelope-card" id="envelope-card">
+        <div class="envelope-shimmer"></div>
+        <div class="envelope-border-inner">
+          <div class="sanskrit-top">
+            <span>Srirasthu</span>
+            <span class="dot-sep">&bull;</span>
+            <span>Subhamasthu</span>
+            <span class="dot-sep">&bull;</span>
+            <span>Avighnamasthu</span>
+          </div>
+
+          <!-- Sacred Ganesha Emblem -->
+          <div class="ganesha-emblem" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="ganesha-svg">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e39c" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#9e7b1c" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <path d="M50 16 C42 16 37 22 39 28 C30 27 24 35 28 44 C25 48 25 56 32 60 C34 70 42 78 50 82 C58 78 66 70 68 60 C75 56 75 48 72 44 C76 35 70 27 61 28 C63 22 58 16 50 16 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+              <path d="M46 42 C46 52 52 58 58 57 C62 56 64 52 61 49" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="43" cy="37" r="2.2" fill="url(#goldGrad)" />
+              <circle cx="57" cy="37" r="2.2" fill="url(#goldGrad)" />
+              <path d="M50 22 L50 28 M47 25 L53 25" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <p class="entrance-subtitle">Gudla's Wedding Invitation</p>
+          <h1 class="entrance-names">Likhit <span class="amp">&amp;</span> Nandini</h1>
+          <p class="entrance-date">13th December, 2026 &bull; Rayagada</p>
+
+          <button id="open-invitation-btn" class="wax-seal-btn" type="button">
+            <span class="seal-ring"></span>
+            <span class="seal-inner">
+              <span class="seal-icon">&#10022;</span>
+              <span class="seal-text">Open Invitation</span>
+              <span class="seal-sub">with Sacred Music</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 3D Invitation Experience -->
+  <main id="main-content" class="main-content hidden">
+    <!-- Top Navigation & Inline Music Control -->
+    <nav class="floating-nav" aria-label="Section Navigation">
+      <div class="nav-links">
+        <a href="#hero">Invitation</a>
+        <a href="#scratch-section">Scratch Card</a>
+        <a href="#countdown-section">Countdown</a>
+        <a href="#venue-section">Venue &amp; Map</a>
+      </div>
+      <div class="music-pill" id="music-pill" aria-label="Wedding Music Player">
+        <button id="music-toggle-btn" class="music-btn" type="button" aria-label="Play or Pause Music">
+          <span class="music-icon" id="music-icon">&#9835;</span>
+        </button>
+        <div class="music-meta">
+          <span class="music-title">Ondra Renda</span>
+          <span class="music-status" id="music-status">Tap to play</span>
+        </div>
+        <div class="equalizer" id="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="section hero-section">
+      <div class="container">
+        <div class="tilt-card hero-card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="auspicious-header">
+            <span>Srirasthu</span>
+            <span>Subhamasthu</span>
+            <span>Avighnamasthu</span>
+          </div>
+
+          <div class="lotus-divider" aria-hidden="true">
+            <svg viewBox="0 0 120 40" class="lotus-svg">
+              <path d="M60 6 C54 16 54 26 60 34 C66 26 66 16 60 6 Z" fill="rgba(212,175,55,0.85)" />
+              <path d="M60 34 C46 28 40 18 44 10 C50 14 55 23 60 34 Z" fill="rgba(212,175,55,0.6)" />
+              <path d="M60 34 C74 28 80 18 76 10 C70 14 65 23 60 34 Z" fill="rgba(212,175,55,0.6)" />
+              <path d="M60 34 C40 33 30 24 32 17 C40 20 50 26 60 34 Z" fill="rgba(212,175,55,0.35)" />
+              <path d="M60 34 C80 33 90 24 88 17 C80 20 70 26 60 34 Z" fill="rgba(212,175,55,0.35)" />
+              <line x1="10" y1="34" x2="110" y2="34" stroke="rgba(212,175,55,0.4)" stroke-width="1" />
+            </svg>
+          </div>
+
+          <p class="eyebrow">Gudla's Wedding Invitation</p>
+          <p class="invite-lead">
+            We solicit your gracious presence with family &amp; friends on the auspicious occasion of the marriage of our only son
+          </p>
+
+          <div class="couple-showcase">
+            <div class="person-block">
+              <span class="honorific">Chi.</span>
+              <h2 class="person-name">Likhit</h2>
+              <p class="person-desc">Only Son of Sri Gudla Pratap &amp; Smt. Gudla Aruna</p>
+            </div>
+
+            <div class="weds-badge" aria-hidden="true">
+              <span>Weds</span>
+            </div>
+
+            <div class="person-block">
+              <span class="honorific">Chi.La.Sow.</span>
+              <h2 class="person-name">Nandini</h2>
+              <p class="person-desc">
+                Only D/o. Smt &amp; Sri Peddina Murali Krishna &ndash; Jayalakshmi,<br />
+                R/o. Minajhola (Near Mukundpur), Rayagada
+              </p>
+            </div>
+          </div>
+
+          <div class="scroll-cue">
+            <span>Scroll to scratch &amp; explore</span>
+            <div class="scroll-arrow">&#8595;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRATCH CARD SECTION -->
+    <section id="scratch-section" class="section scratch-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">&#10022; Interactive Reveal &#10022;</span>
+          <h2>Scratch to Reveal the Auspicious Moment</h2>
+          <p>Gently rub the shimmering gold foil below to uncover the sacred Sumuhurtham &amp; Wedding Details</p>
+        </div>
+
+        <div class="tilt-card scratch-wrapper" data-tilt>
+          <div class="scratch-card-frame">
+            <!-- Revealed Content Underneath -->
+            <div class="scratch-reveal-content" id="scratch-reveal-content">
+              <span class="reveal-badge">Sumuhurtham</span>
+              <h3 class="reveal-date">Sunday, 13th December 2026</h3>
+              <p class="reveal-time">at <strong>04:01 A.M.</strong> (Early hours of Monday)</p>
+              <p class="reveal-nakshatra">&ldquo; Shravana Nakshatram / Tula Lagnam &rdquo;</p>
+              <div class="reveal-lunch">
+                <span>&#127869; Lunch:</span> From <strong>12:30 P.M. onwards</strong> at Venue
+              </div>
+            </div>
+
+            <!-- Interactive Scratch Canvas -->
+            <canvas id="scratch-canvas" class="scratch-canvas" width="540" height="300"></canvas>
+          </div>
+
+          <div class="scratch-controls">
+            <div class="scratch-progress-wrap">
+              <span>Scratched: <strong id="scratch-percent">0%</strong></span>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+            <button id="quick-reveal-btn" class="ghost-btn" type="button">Quick Reveal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN ("REDUCING TIME") SECTION -->
+    <section id="countdown-section" class="section countdown-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Counting Down to the Sacred Union</h2>
+          <p>Every second brings us closer to celebrating Likhit &amp; Nandini&rsquo;s Sumuhurtham</p>
+        </div>
+
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="tilt-card time-card" data-tilt>
+            <span class="time-value" id="cd-days">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="tilt-card time-card" data-tilt>
+            <span class="time-value" id="cd-hours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="tilt-card time-card" data-tilt>
+            <span class="time-value" id="cd-minutes">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="tilt-card time-card" data-tilt>
+            <span class="time-value" id="cd-seconds">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+
+        <div class="timeline-pills">
+          <div class="timeline-pill">
+            <span class="pill-title">Wedding Lunch</span>
+            <span class="pill-detail">Sunday, 13th Dec 2026 &bull; 12:30 PM onwards</span>
+          </div>
+          <div class="timeline-pill">
+            <span class="pill-title">Sumuhurtham</span>
+            <span class="pill-detail">Sunday 13th Dec Night &bull; 04:01 AM (Early hrs of Mon)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE & MAP SECTION -->
+    <section id="venue-section" class="section venue-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">&#128205; Event Venue &amp; Map &#128205;</span>
+          <h2>Join Us at the Celebration</h2>
+          <p>We look forward to welcoming you with warmth and joy</p>
+        </div>
+
+        <div class="venue-layout">
+          <div class="tilt-card venue-info-card" data-tilt>
+            <div class="venue-badge">Royal Venue</div>
+            <h3>Hotel Lotus Paradise</h3>
+            <p class="venue-address">
+              New Colony, Rayagada,<br />
+              Odisha &ndash; 765001
+            </p>
+
+            <div class="venue-highlights">
+              <div class="vh-item">
+                <span class="vh-icon">&#128338;</span>
+                <div>
+                  <strong>Lunch Reception</strong>
+                  <p>13th Dec 2026, 12:30 PM onwards</p>
+                </div>
+              </div>
+              <div class="vh-item">
+                <span class="vh-icon">&#10024;</span>
+                <div>
+                  <strong>Sumuhurtham</strong>
+                  <p>04:01 AM (Shravana Nakshatram / Tula Lagnam)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="venue-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Hotel+Lotus+Paradise+New+Colony+Rayagada+Odisha+765001"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-btn"
+              >
+                Open in Google Maps &#8599;
+              </a>
+              <button id="copy-address-btn" class="ghost-btn" type="button">
+                Copy Address
+              </button>
+            </div>
+            <p id="copy-toast" class="copy-toast" aria-live="polite"></p>
+          </div>
+
+          <div class="tilt-card map-card" data-tilt>
+            <iframe
+              title="Map to Hotel Lotus Paradise, Rayagada"
+              src="https://maps.google.com/maps?q=Hotel%20Lotus%20Paradise%2C%20New%20Colony%2C%20Rayagada%2C%20Odisha%20765001&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSTS & BLESSINGS FOOTER -->
+    <footer class="footer-section">
+      <div class="container">
+        <div class="tilt-card footer-card" data-tilt>
+          <p class="hosts-label">With Best Compliments From</p>
+          <h3 class="hosts-names">Sri Gudla Pratap &amp; Smt. Gudla Aruna</h3>
+          <p class="hosts-family">Gudla's Family and Near &amp; Dear</p>
+          <div class="footer-divider"></div>
+          <p class="footer-note">Likhit &amp; Nandini &bull; 13th December 2026 &bull; Rayagada, Odisha</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Three.js CDN for 3D particle & lotus geometry background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

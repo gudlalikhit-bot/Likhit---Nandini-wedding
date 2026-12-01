@@ -1,0 +1,9 @@
+{
+  "name": "gudla-wedding-invitation",
+  "version": "1.0.0",
+  "description": "3D Wedding Invitation Website for Likhit & Nandini",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --watch server.js"
+  }
+}
