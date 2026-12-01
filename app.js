@@ -388,6 +388,8 @@ class WeddingMusicPlayer {
 
   initLocalTrack() {
     const audio = new Audio('ondra-renda.mp3');
+    audio.preload = 'auto';
+    audio.loop = true;
     audio.volume = 0.7;
     audio.addEventListener('loadedmetadata', () => {
       if (audio.duration >= this.CLIP_END) {
@@ -405,6 +407,7 @@ class WeddingMusicPlayer {
     audio.addEventListener('error', () => {
       this.useAudioFile = false;
     });
+    audio.load();
     this.audioEl = audio;
   }
 
